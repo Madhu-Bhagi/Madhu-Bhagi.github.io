@@ -36,7 +36,10 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .glow-b{background:#5B3FD6;bottom:-300px;right:-240px;opacity:.25}
 
 /* intro */
-.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);cursor:pointer;transition:opacity .6s ease}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro .intro-skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:400 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.intro.fade{opacity:0;pointer-events:none}
 .intro .cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr)}
 .intro .cols i{background:#000;transform-origin:top;animation:wipe .7s cubic-bezier(.7,0,.2,1) forwards}
 .intro .word{position:relative;font:400 clamp(56px,14vw,190px)/1 var(--f-display);letter-spacing:.01em;color:var(--fg);display:flex;overflow:hidden;animation:out .4s ease 1.05s forwards}
@@ -105,6 +108,34 @@ section{padding-block:clamp(80px,12vw,150px) 0;scroll-margin-top:40px}
 .marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--muted)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+/* from idea to production */
+.raw-h{margin:0;font:400 clamp(56px,11vw,150px)/.9 var(--f-display);text-transform:uppercase;letter-spacing:.005em;display:grid}
+.raw-h span{color:var(--fg)}
+.raw-h .hl{color:var(--accent);text-shadow:0 0 60px var(--glow)}
+.raw-p{max-width:560px;margin:28px 0 0;color:var(--muted);font-size:17px;line-height:1.6}
+.raw-steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.raw-steps li{padding:26px 22px 8px 0;border-right:1px solid var(--line);margin-right:22px;display:grid;gap:6px;align-content:start}
+.raw-steps li:last-child{border-right:0;margin-right:0}
+.raw-steps .k{font:400 13px var(--f-mono);color:var(--accent)}
+.raw-steps b{font:400 30px/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.raw-steps small{font:400 12px var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.raw-steps p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+@media (max-width:860px){.raw-steps{grid-template-columns:1fr 1fr}.raw-steps li:nth-child(2){border-right:0;margin-right:0}.raw-steps li:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.raw-steps{grid-template-columns:1fr}.raw-steps li{border-right:0;margin-right:0;border-top:1px solid var(--line)}.raw-steps li:first-child{border-top:0}}
+/* let's work together */
+.together{position:relative;z-index:1;margin-top:40px;border-top:1px solid var(--line)}
+.tg-band{overflow:hidden;padding-block:26px;border-bottom:1px solid var(--line)}
+.tg-track{display:flex;width:max-content;animation:scroll 26s linear infinite}
+.tg-track span{font:400 clamp(64px,12vw,170px)/1 var(--f-display);text-transform:uppercase;white-space:nowrap;padding-inline:40px;display:flex;align-items:center;gap:80px;color:var(--fg)}
+.tg-track span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+.tg-track span::after{content:"✦";font-size:.4em;color:var(--accent)}
+.tg-row{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding-block:48px}
+.tg-h{margin:0;font:500 clamp(22px,2.6vw,32px)/1.3 var(--f-body);color:var(--fg)}
+.tg-cta{display:grid;gap:18px;justify-items:start}
+.tg-mail{font:400 14px var(--f-mono);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.tg-mail:hover{color:var(--fg)}
+@media (max-width:760px){.tg-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tg-track{animation:none}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -557,8 +588,8 @@ footer .fine{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
 <div class="glow-a" aria-hidden="true"></div><div class="glow-b" aria-hidden="true"></div>
 
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="cols"><i style="animation-delay:.95s"></i><i style="animation-delay:1s"></i><i style="animation-delay:1.05s"></i><i style="animation-delay:1.1s"></i><i style="animation-delay:1.15s"></i><i style="animation-delay:1.2s"></i><i style="animation-delay:1.25s"></i><i style="animation-delay:1.3s"></i></div>
-  <div class="word"><span style="animation-delay:0s">M</span><span style="animation-delay:.04s">A</span><span style="animation-delay:.08s">D</span><span style="animation-delay:.12s">H</span><span style="animation-delay:.16s">U</span><span style="animation-delay:.2s">K</span><span style="animation-delay:.24s">U</span><span style="animation-delay:.28s">M</span><span style="animation-delay:.32s">A</span><span style="animation-delay:.36s">R</span></div>
+  <canvas id="swarm"></canvas>
+  <span class="intro-skip">click to skip</span>
 </div>
 
 <header class="topbar">
@@ -570,6 +601,7 @@ footer .fine{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
     <a href="#about"><small>01</small>About</a>
     <a href="#apart"><small>02</small>Why me</a>
     <a href="#services"><small>03</small>Services</a>
+    <a href="#process"><small>·</small>How I work</a>
     <a href="#expert"><small>04</small>Expertise</a>
     <a href="#experience"><small>05</small>Experience</a>
     <a href="#projects"><small>06</small>Projects</a>
@@ -821,6 +853,19 @@ footer .fine{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
       <a class="btn" href="#contact">Ask about it</a>
     </div>
   </section>
+
+  <section class="wrap raw" id="process">
+    <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>How I work</div>
+    <h2 class="raw-h reveal"><span>From idea.</span><span class="hl">To production.</span></h2>
+    <p class="raw-p">Every engagement follows the same four steps, so you always know what happens next and what you get at the end of each one.</p>
+    <ol class="raw-steps">
+      <li class="reveal"><span class="k">01</span><b>Audit</b><small>Week 1</small><p>I read the codebase, measure load time, bundle size and API traffic, and find what is really slowing you down.</p></li>
+      <li class="reveal"><span class="k">02</span><b>Architect</b><small>Week 2</small><p>A written plan and diagram: module boundaries, state, auth and the upgrade path, agreed with your team before any code.</p></li>
+      <li class="reveal"><span class="k">03</span><b>Build</b><small>Sprints</small><p>Small, tested releases behind feature flags, with a short written update after each one and code your team can own.</p></li>
+      <li class="reveal"><span class="k">04</span><b>Ship &amp; measure</b><small>Ongoing</small><p>Before-and-after numbers on Web Vitals and API calls, docs and handover sessions, so the gains stay after I leave.</p></li>
+    </ol>
+  </section>
+
   <section class="wrap" id="experience">
     <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>My experience</div>
     <div class="tl" id="tl"><span class="fill" id="tlfill"></span>
@@ -1001,6 +1046,18 @@ footer .fine{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
     </div>
   </section>
 
+  <section class="together" aria-labelledby="lwt">
+    <div class="tg-band" aria-hidden="true"><div class="tg-track"><span>Let's work together</span><span>Let's work together</span><span>Let's work together</span><span>Let's work together</span></div></div>
+    <div class="wrap tg-row">
+      <h2 id="lwt" class="tg-h">Got an Angular platform to scale, a migration to finish, or an app that has to work offline?</h2>
+      <div class="tg-cta">
+        <span class="status"><b></b>Available for client projects &amp; contracts</span>
+        <a class="btn pri" href="#contact">Start a project →</a>
+        <a class="tg-mail" href="mailto:madhukumar.rajanala@gmail.com">madhukumar.rajanala@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap contact2" id="contact">
     <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>Contact</div>
     <div class="ct">
@@ -1064,7 +1121,57 @@ footer .fine{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
 
   // intro
   var intro=document.getElementById('intro');
-  setTimeout(function(){intro.classList.add('done')}, reduce?0:1900);
+  (function(){
+    // cursor swarm: arrows drift in, gather into MADHU, then scatter as the page appears
+    var seen=false; try{seen=sessionStorage.getItem('swarmSeen')==='1'}catch(e){}
+    var cv=document.getElementById('swarm');
+    if(reduce||seen||!cv||!cv.getContext){intro.classList.add('done');return;}
+    try{sessionStorage.setItem('swarmSeen','1')}catch(e){}
+    var ctx=cv.getContext('2d'), dpr=Math.min(window.devicePixelRatio||1,2), W=innerWidth, H=innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var cols=['#C9B8FF','#9B7BFF','#6EE7A8','#7DD3FC','#F5B454','#F2A7C3','#E9E7EE'];
+    var ended=false, raf, t0;
+    function finish(){if(ended)return;ended=true;intro.classList.add('fade');setTimeout(function(){cancelAnimationFrame(raf);intro.classList.add('done')},650);}
+    intro.addEventListener('click',finish); addEventListener('keydown',finish,{once:true});
+    function targets(){
+      var o=document.createElement('canvas'), fs=Math.min(W*0.25,230), w=Math.ceil(fs*3.3), h=Math.ceil(fs*1.2);
+      o.width=w;o.height=h; var c=o.getContext('2d'); c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle';
+      c.font='400 '+fs+'px Anton, Impact, sans-serif'; c.fillText('MADHU',w/2,h/2);
+      var d=c.getImageData(0,0,w,h).data, max=W<600?230:420, pts, step=3;
+      do{pts=[];for(var y=0;y<h;y+=step)for(var x=0;x<w;x+=step){if(d[(y*w+x)*4+3]>128)pts.push([W/2-w/2+x,H/2-h/2+y]);}step++;}while(pts.length>max);
+      for(var i=pts.length-1;i>0;i--){var j=Math.random()*(i+1)|0,tmp=pts[i];pts[i]=pts[j];pts[j]=tmp;}
+      return pts;
+    }
+    function start(){
+      var T=targets(), n=Math.max(T.length,60), bs=W<600?4.5:6, P=[];
+      for(var i=0;i<n;i++){var a=Math.random()*6.283,r=Math.max(W,H)*(.55+Math.random()*.3);
+        P.push({x:W/2+Math.cos(a)*r,y:H/2+Math.sin(a)*r,vx:0,vy:0,ph:Math.random()*6.283,c:cols[i%cols.length],t:T[i%T.length]});}
+      t0=performance.now();
+      function arrow(p,ang){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(ang);ctx.beginPath();
+        ctx.moveTo(bs,0);ctx.lineTo(-bs*.7,-bs*.55);ctx.lineTo(-bs*.35,0);ctx.lineTo(-bs*.7,bs*.55);ctx.closePath();
+        ctx.fillStyle=p.c;ctx.fill();ctx.restore();}
+      function frame(now){
+        var s=(now-t0)/1000; ctx.clearRect(0,0,W,H);
+        P.forEach(function(p,i){
+          var tx,ty,k;
+          if(s<1.1){ // swirl toward the centre
+            var a=s*2.2+p.ph, rr=Math.min(W,H)*(.32-s*.12)+Math.sin(p.ph*3)*30;
+            tx=W/2+Math.cos(a)*rr; ty=H/2+Math.sin(a)*rr*.6; k=.035;
+          } else if(s<2.9){ tx=p.t[0]; ty=p.t[1]; k=s<1.6?.06:.14; } // form the name
+          else { var ang=Math.atan2(p.y-H/2,p.x-W/2); tx=p.x+Math.cos(ang)*60; ty=p.y+Math.sin(ang)*60; k=.08; } // scatter
+          p.vx=(p.vx+(tx-p.x)*k)*.78; p.vy=(p.vy+(ty-p.y)*k)*.78; p.x+=p.vx; p.y+=p.vy;
+          var sp=Math.abs(p.vx)+Math.abs(p.vy), dir=sp>.4?Math.atan2(p.vy,p.vx):-2.2;
+          ctx.globalAlpha=s>2.9?Math.max(0,1-(s-2.9)*2):1; arrow(p,dir);
+        });
+        ctx.globalAlpha=1;
+        if(s>2.75&&!ended) finish();
+        if(s<3.6) raf=requestAnimationFrame(frame);
+      }
+      raf=requestAnimationFrame(frame);
+    }
+    var go=false; function once(){if(!go){go=true;start();}}
+    if(document.fonts&&document.fonts.load){document.fonts.load('400 100px Anton').then(once,once);setTimeout(once,700);} else once();
+  })();
 
   // starfield
   var cv=document.getElementById('sky'), cx=cv.getContext('2d'), stars=[], W, H, dpr=Math.min(devicePixelRatio||1,2);
